@@ -4,13 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIBO لوحة تحكم</title>
+<style>
+body{font-family:sans-serif;padding:15px;max-width:600px;margin:auto}
+input,button{width:100%;padding:12px;margin:6px 0;font-size:16px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
+button{background:#111;color:#fff;border:none}
+#preview{width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:none;margin-top:10px}
+</style>
 </head>
 <body>
 <h2>DIBO لوحة تحكم</h2>
 <input id="nName" placeholder="اسم المنتج">
 <input id="nPrice" type="number" placeholder="السعر">
-<input id="nImg" placeholder="لينك الصورة">
-<button onclick="addProduct()">اضافة ✅</button>
+<p style="margin:10px 0 0">📸 صورة المنتج من موبايلك:</p>
+<input id="nFile" type="file" accept="image/*">
+<img id="preview">
+<p style="text-align:center;color:#888">ــ أو ــ</p>
+<input id="nImg" placeholder="لينك الصورة (لو عندك لينك)">
+<button onclick="addProduct()" id="addBtn">اضافة ✅</button>
 <h3>المنتجات:</h3>
 <div id="list"></div>
 <hr>
@@ -18,8 +28,32 @@
 <div id="ordersBox">بيحمل...</div>
 <script>
 let products = [];
+let selectedFileData = "";
 const SUPABASE_URL = "https://hocwxdhqihwrfoqbhgy.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvY3d4aGRxaGlod3Jmb3FiaGd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NDQxOTUsImV4cCI6MjExMzQyMDE5NX0.KMdALjcTR2OP2aVAXlWY5QbFxJG_yJX5kQcj7l9-iyI";
+
+document.getElementById("nFile").addEventListener("change", function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement("canvas");
+      let max = 800;
+      let w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      selectedFileData = canvas.toDataURL("image/jpeg", 0.7);
+      let p = document.getElementById("preview");
+      p.src = selectedFileData; p.style.display = "block";
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
 async function load(){
   try{
     let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=id.desc", { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
@@ -30,7 +64,7 @@ function show(){
   let box = document.getElementById("list");
   box.innerHTML = "";
   products.forEach(p => {
-    box.innerHTML += `<div><img src="${p.image}" width="60"> ${p.name} - ${p.price} <button onclick="deleteProduct(${p.id})">مسح 🗑️</button></div>`;
+    box.innerHTML += `<div style="margin:10px 0"><img src="${p.image}" width="60"> ${p.name} - ${p.price} <button onclick="deleteProduct(${p.id})" style="width:auto">مسح 🗑️</button></div>`;
   });
 }
 async function deleteProduct(id){
@@ -41,13 +75,20 @@ async function deleteProduct(id){
 async function addProduct(){
   let name = document.getElementById("nName").value;
   let price = document.getElementById("nPrice").value;
-  let img = document.getElementById("nImg").value;
+  let img = selectedFileData || document.getElementById("nImg").value;
   if(!name || !price){ alert("اكتب الاسم والسعر"); return; }
+  if(!img){ alert("اختار صورة من موبايلك أو حط لينك"); return; }
+  document.getElementById("addBtn").innerText = "بيترفع... استنى";
   let res = await fetch(SUPABASE_URL + "/rest/v1/products", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" }, body: JSON.stringify({ name: name, price: Number(price), image: img }) });
+  document.getElementById("addBtn").innerText = "اضافة ✅";
   if(!res.ok){ let err = await res.text(); alert(err); return; }
   document.getElementById("nName").value = "";
   document.getElementById("nPrice").value = "";
-  document.getElementById("nImg").value = ""; load();
+  document.getElementById("nImg").value = "";
+  document.getElementById("nFile").value = "";
+  selectedFileData = "";
+  document.getElementById("preview").style.display = "none";
+  alert("اتضاف ✅"); load();
 }
 load();
 async function loadOrders(){
@@ -64,7 +105,7 @@ async function loadOrders(){
       let itemsText = "";
       try { itemsText = (o.items||[]).map(i => (i.name||"منتج") + " x" + (i.qty||1)).join(" | "); }
       catch(e){ itemsText = JSON.stringify(o.items); }
-      box.innerHTML += `<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:10px"><b>${o.customer_name||""}</b> - ${o.phone||""}<br>📍 ${o.address||""}<br>🛒 ${itemsText}<br>💰 الإجمالي: ${o.total||""} ج<br>الحالة: <b>${o.status||""}</b><br><button onclick="changeStatus(${o.id},'تم الشحن')">تم الشحن</button> <button onclick="changeStatus(${o.id},'تم التوصيل')">تم التوصيل</button> <button onclick="deleteOrder(${o.id})" style="background:red;color:white">مسح 🗑️</button></div>`;
+      box.innerHTML += `<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:10px"><b>${o.customer_name||""}</b> - ${o.phone||""}<br>📍 ${o.address||""}<br>🛒 ${itemsText}<br>💰 الإجمالي: ${o.total||""} ج<br>الحالة: <b>${o.status||""}</b><br><button onclick="changeStatus(${o.id},'تم الشحن')" style="width:auto">تم الشحن</button> <button onclick="changeStatus(${o.id},'تم التوصيل')" style="width:auto">تم التوصيل</button> <button onclick="deleteOrder(${o.id})" style="width:auto;background:red;color:white">مسح 🗑️</button></div>`;
     });
   }catch(e){ box.innerHTML = "خطأ اتصال: " + e.message; }
 }
