@@ -15,6 +15,7 @@ button{background:#111;color:#fff;border:none}
 <h2>DIBO لوحة تحكم</h2>
 <input id="nName" placeholder="اسم المنتج">
 <input id="nPrice" type="number" placeholder="السعر">
+  <input id="nDesc" placeholder="وصف المنتج">
 <p style="margin:10px 0 0">📸 صورة المنتج من موبايلك:</p>
 <input id="nFile" type="file" accept="image/*">
 <img id="preview">
@@ -77,9 +78,10 @@ async function addProduct(){
   let price = document.getElementById("nPrice").value;
   let img = selectedFileData || document.getElementById("nImg").value;
   if(!name || !price){ alert("اكتب الاسم والسعر"); return; }
+  let desc = document.getElementById("nDesc").value || name;
   if(!img){ alert("اختار صورة من موبايلك أو حط لينك"); return; }
   document.getElementById("addBtn").innerText = "بيترفع... استنى";
-  let res = await fetch(SUPABASE_URL + "/rest/v1/products", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" }, body: JSON.stringify({ name: name, price: Number(price), image: img }) });
+  let res = await fetch(SUPABASE_URL + "/rest/v1/products", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" }, body: JSON.stringify({ name: name, price: Number(price), image: img, desc: desc }) });
   document.getElementById("addBtn").innerText = "اضافة ✅";
   if(!res.ok){ let err = await res.text(); alert(err); return; }
   document.getElementById("nName").value = "";
