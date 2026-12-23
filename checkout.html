@@ -61,6 +61,6 @@ async function sendOrder(){
     localStorage.removeItem("dibo_cart");
     document.getElementById("msg2").innerText="✅ طلبك اتسجل و مستني التأكيد، ابعت سكرين شوت التحويل على الواتساب";
     alert("تم استلام طلبك ✅ هنأكده بعد التحويل");
-  }else{alert("في مشكلة، جرب تاني");}
+  }else{alert(await res.text());}
 }
 </script></body></html>
