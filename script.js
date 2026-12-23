@@ -87,7 +87,13 @@ function filterAll(){render(products);}
 function openDetail(id){
 let p=products.find(x=>x.id==id);currentDetail=id;
 if(!p) return;
-document.getElementById("dImg").src=p.img;document.getElementById("dName").innerText=p.name;
+let img=document.getElementById("dImg");
+img.src=p.img;
+img.style.width="100%";
+img.style.maxHeight="280px";
+img.style.objectFit="cover";
+img.style.borderRadius="12px";
+document.getElementById("dName").innerText=p.name;
 document.getElementById("dDesc").innerText=p.desc;document.getElementById("dPrice").innerText=p.price+" جنيه";
 let box=document.getElementById("detailBox");
 box.style.display="flex";
@@ -102,6 +108,16 @@ box.style.justifyContent="center";
 box.style.alignItems="center";
 box.style.overflowY="auto";
 box.style.padding="15px";
+let inner=box.querySelector(".modal-in");
+if(inner){
+inner.style.width="92%";
+inner.style.maxWidth="380px";
+inner.style.maxHeight="85vh";
+inner.style.overflowY="auto";
+inner.style.background="#1a1a1a";
+inner.style.borderRadius="15px";
+inner.style.padding="15px";
+}
 }
 function closeDetail(){document.getElementById("detailBox").style.display="none";}
 function addFromDetail(){addToCart(currentDetail);closeDetail();}
