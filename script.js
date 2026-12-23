@@ -27,6 +27,20 @@ async function loadFromSupabase(){
 loadFromSupabase();
 let cart=[],favs=[],selectedSize={},currentDetail=null,discount=0;
 
+function saveCart(){
+  localStorage.setItem("dibo_cart", JSON.stringify(cart));
+  localStorage.setItem("dibo_discount", discount);
+}
+function loadCart(){
+  try{
+    let saved = JSON.parse(localStorage.getItem("dibo_cart") || "[]");
+    if(saved.length) cart = saved;
+    discount = Number(localStorage.getItem("dibo_discount") || 0);
+    updateCartCount();
+  }catch(e){}
+}
+loadCart();
+
 function render(list){
 let box=document.getElementById("products");box.innerHTML="";
 list.forEach(p=>{
@@ -49,7 +63,7 @@ function addToCart(id,qty=1){
 let p=products.find(x=>x.id==id);let size=selectedSize[id]||p.sizes[0];
 let found=cart.find(c=>c.id==id&&c.size==size);
 if(found) found.qty+=qty; else cart.push({id:p.id,name:p.name,price:p.price,size:size,qty:qty});
-updateCartCount();document.getElementById("msg").innerText="اتضاف: "+p.name+" مقاس "+size+" 🔥";
+updateCartCount(); saveCart(); document.getElementById("msg").innerText="اتضاف: "+p.name+" مقاس "+size+" 🔥";
 }
 function updateCartCount(){let n=0;cart.forEach(c=>n+=c.qty);document.getElementById("cartCount").innerText=n;}
 function toggleFav(id){
@@ -70,7 +84,7 @@ function closeDetail(){document.getElementById("detailBox").style.display="none"
 function addFromDetail(){addToCart(currentDetail);closeDetail();}
 function notifyMe(name){
 let text="عايز تنبيه لما "+name+" يرجع متاح في DIBO STORE";
-window.open("https://wa.me/"+myNumber+"?text="+encodeURIComponent(text),"_blank");
+window.open("https://wa.me/201203666379?text="+encodeURIComponent(text),"_blank");
 }
 function addReview(){
 let n=document.getElementById("revName").value||"زبون";
@@ -90,19 +104,19 @@ let disc=sub*discount/100;
 let total=sub-disc+ship;
 document.getElementById("total").innerText=`المجموع: ${sub}ج - خصم ${disc}ج + شحن ${ship}ج = ${total}ج`;
 }
-function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0) cart.splice(i,1);updateCartCount();showCart();}
-function removeItem(i){cart.splice(i,1);updateCartCount();showCart();}
-function clearCart(){cart=[];updateCartCount();showCart();}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0) cart.splice(i,1);updateCartCount();saveCart();showCart();}
+function removeItem(i){cart.splice(i,1);updateCartCount();saveCart();showCart();}
+function clearCart(){cart=[];updateCartCount();saveCart();showCart();}
 function closeCart(){document.getElementById("cartBox").style.display="none";}
 function applyCoupon(){
 let c=document.getElementById("coupon").value;
 if(c=="DIBO10"){discount=10;document.getElementById("discountMsg").innerText="✅ تم الخصم 10%";} else {discount=0;document.getElementById("discountMsg").innerText="❌ الكود غلط";}
-showCart();
+saveCart(); showCart();
 }
 function orderWhats(){
 if(cart.length==0){alert("السلة فاضية");return;}
 let text="عايز اطلب من DIBO STORE:\n";cart.forEach(c=>{text+=`- ${c.name} مقاس ${c.size} × ${c.qty}\n`;});
 text+="كود الخصم: "+(discount? "DIBO10":"مفيش")+"\nالمحافظة: "+document.getElementById("ship").options[document.getElementById("ship").selectedIndex].text;
-window.open("https://wa.me/"+myNumber+"?text="+encodeURIComponent(text),"_blank");
+window.open("https://wa.me/201203666379?text="+encodeURIComponent(text),"_blank");
 }
 render(products);
