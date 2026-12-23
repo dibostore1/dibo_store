@@ -89,7 +89,19 @@ let p=products.find(x=>x.id==id);currentDetail=id;
 if(!p) return;
 document.getElementById("dImg").src=p.img;document.getElementById("dName").innerText=p.name;
 document.getElementById("dDesc").innerText=p.desc;document.getElementById("dPrice").innerText=p.price+" جنيه";
-document.getElementById("detailBox").style.display="flex";
+let box=document.getElementById("detailBox");
+box.style.display="flex";
+box.style.position="fixed";
+box.style.top="0";
+box.style.left="0";
+box.style.right="0";
+box.style.bottom="0";
+box.style.zIndex="10000";
+box.style.background="rgba(0,0,0,0.8)";
+box.style.justifyContent="center";
+box.style.alignItems="center";
+box.style.overflowY="auto";
+box.style.padding="15px";
 }
 function closeDetail(){document.getElementById("detailBox").style.display="none";}
 function addFromDetail(){addToCart(currentDetail);closeDetail();}
