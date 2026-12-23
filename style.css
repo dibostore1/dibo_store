@@ -1,24 +1,57 @@
-body{background:#0a0a0a;color:white;text-align:center;font-family:Arial;margin:0;padding:15px}
-.logo{font-size:36px;letter-spacing:3px;margin:10px 0 0}.logo span{color:#d4af37}.slogan{color:#aaa}
-#search{width:90%;padding:12px;border-radius:20px;border:1px solid #d4af37;background:#1a1a1a;color:white;margin:10px 0}
-.top-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.cart-btn,.wa-top{background:#d4af37;color:#000;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;text-decoration:none;font-size:14px}
-.wa-top{background:#25D366;color:white}
-.filter button{background:#1a1a1a;color:white;border:1px solid #d4af37;padding:8px 15px;border-radius:20px;margin:3px}
-.products{display:flex;flex-direction:column;gap:20px;margin-top:15px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:15px;padding:15px;text-align:right;position:relative}
-.card img{width:100%;height:320px;object-fit:cover;border-radius:12px}
-.fav{position:absolute;top:25px;left:25px;background:white;border:none;font-size:22px;border-radius:50%;width:40px;height:40px}
-.card h3{margin:10px 0 5px}.price{color:#d4af37;font-weight:bold;font-size:19px}.old{text-decoration:line-through;color:#888;font-size:14px}
-.badge{font-size:13px;padding:4px 10px;border-radius:20px;display:inline-block;margin:5px 0}.ok{background:#1f7a3a}.out{background:#a11}
-.sizes button{background:#222;color:white;border:1px solid #555;padding:7px 12px;border-radius:8px;margin:3px}.sizes button.active{background:#d4af37;color:#000}
-.colors span{display:inline-block;width:25px;height:25px;border-radius:50%;border:2px solid white;margin:3px}
-.add{width:100%;background:#d4af37;color:#000;border:none;padding:12px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}.add:disabled{background:#555;color:#aaa}
-.notify{width:100%;background:#25D366;color:white;border:none;padding:10px;border-radius:10px;margin-top:8px;font-weight:bold}
-.reviews{margin-top:30px;text-align:right}.rev{background:#1a1a1a;padding:15px;border-radius:12px;margin-bottom:10px;border-right:3px solid #d4af37}
-.reviews input,.reviews select{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#222;color:white;margin:5px 0}
-.cart-box{position:fixed;bottom:10px;left:10px;right:10px;background:#222;border:2px solid #d4af37;border-radius:15px;padding:15px;z-index:99;max-height:80vh;overflow:auto}
-.cart-box button{width:100%;background:#d4af37;border:none;padding:10px;border-radius:10px;font-weight:bold;margin-top:8px}.cart-box .close{background:#444;color:white}
-.cart-box input,.cart-box select{width:100%;padding:10px;border-radius:10px;background:#111;color:white;border:1px solid #555;margin:5px 0}
-.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:center;justify-content:center}
-.modal-in{background:#1a1a1a;padding:20px;border-radius:15px;width:90%;max-width:400px;text-align:center}.modal-in img{width:100%;height:300px;object-fit:cover;border-radius:12px}.x{float:left;cursor:pointer} supposed to
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:#fff}
+a{color:#fff;text-decoration:none}
+
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#111;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:900;color:#e11d48;letter-spacing:1px}
+.search{flex:1}
+.search input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;outline:none}
+.cartbtn{background:#e11d48;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+
+.hero{padding:22px 15px 10px}
+.hero h1{font-size:28px;margin:0 0 6px}
+.hero h1 span{color:#e11d48}
+.hero p{color:#aaa;margin:0;font-size:14px}
+
+.catrow{display:flex;gap:8px;padding:12px 15px;overflow-x:auto}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #333;background:#1a1a1a;color:#fff;cursor:pointer}
+.chip.active{background:#e11d48;border-color:#e11d48}
+
+/* هنا التعديل: منتجين جنب بعض */
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px 15px}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;overflow:hidden;padding-bottom:10px}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card .name{padding:10px 10px 2px;font-size:14px;font-weight:700;min-height:38px}
+.card .price{padding:0 10px;color:#e11d48;font-weight:900;font-size:16px}
+.card .old{color:#888;text-decoration:line-through;font-size:12px;margin-left:5px;font-weight:400}
+.add{margin:10px;width:calc(100% - 20px);background:#e11d48;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+
+.cart-drawer{position:fixed;right:0;top:0;width:100%;max-width:380px;height:100%;background:#141414;border-left:1px solid #333;z-index:50;display:none;flex-direction:column}
+.cart-drawer.open{display:flex}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #333}
+.cart-items{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ci{display:flex;gap:10px;background:#1a1a1a;padding:8px;border-radius:10px}
+.ci img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.ci b{font-size:13px}
+.qty{display:flex;gap:8px;align-items:center;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:6px;border:1px solid #333;background:#222;color:#fff}
+.cart-foot{padding:15px;border-top:1px solid #333}
+.total{display:flex;justify-content:space-between;font-weight:900;margin-bottom:10px}
+.checkout{width:100%;background:#e11d48;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
+.fab{position:fixed;bottom:20px;left:20px;right:20px;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:14px;font-weight:800;z-index:20}
+
+/* صفحة المنتج */
+.product-page{padding:15px}
+.pp-img{width:100%;height:320px;object-fit:cover;border-radius:14px}
+.pp-title{font-size:22px;font-weight:900;margin:12px 0 4px}
+.pp-price{color:#e11d48;font-size:22px;font-weight:900}
+.pp-desc{color:#aaa;line-height:1.6;font-size:14px}
+.pp-actions{display:flex;gap:10px;margin-top:15px}
+.buy{flex:1;background:#e11d48;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer}
+.qtybox{display:flex;align-items:center;gap:10px;background:#1a1a1a;padding:0 10px;border-radius:12px}
+.qtybox button{background:none;border:0;color:#fff;font-size:20px}
+
+/* صفحة الدفع */
+.checkout-form{padding:15px;display:flex;flex-direction:column;gap:12px;max-width:500px;margin:auto}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;outline:none}
+.checkout-form button{background:#e11d48;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer}
