@@ -42,13 +42,14 @@ function loadCart(){
 loadCart();
 
 function render(list){
-let box=document.getElementById("products");box.innerHTML="";
+let box=document.getElementById("products");
+let html="";
 list.forEach(p=>{
 let sizeBtns=p.sizes.map(s=>`<button onclick="pickSize(${p.id},'${s}',this)">${s}</button>`).join("");
 let heart=favs.includes(p.id)?"❤️":"🤍";
-box.innerHTML+=`<div class="card">
+html+=`<div class="card">
 <button class="fav" onclick="toggleFav(${p.id})">${heart}</button>
-<img src="${p.img}" onclick="openDetail(${p.id})" style="cursor:pointer">
+<img src="${p.img}" onclick="openDetail(${p.id})" loading="lazy" style="cursor:pointer;width:100%;height:250px;object-fit:cover;border-radius:10px">
 <h3 onclick="openDetail(${p.id})" style="cursor:pointer">${p.name}</h3>
 <span class="price">${p.price} جنيه</span> <span class="old">${p.old} جنيه</span><br>
 <span class="badge ${p.avail?'ok':'out'}">${p.avail?'✅ متاح - فاضل '+p.stock+' قطع':'❌ خلصان'}</span>
@@ -57,6 +58,7 @@ box.innerHTML+=`<div class="card">
 ${p.avail?`<button class="add" onclick="addToCart(${p.id})">🛒 ضيف للسلة</button>`:`<button class="add" disabled>خلصان</button><button class="notify" onclick="notifyMe('${p.name}')">🔔 نبهني لما يرجع</button>`}
 <p style="font-size:12px;color:#aaa">دوس على الصورة للتفاصيل</p></div>`;
 });
+box.innerHTML=html;
 }
 function pickSize(id,size,el){selectedSize[id]=size;el.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("active"));el.classList.add("active");}
 function addToCart(id,qty=1,img2){
