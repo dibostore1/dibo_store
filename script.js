@@ -48,8 +48,8 @@ let sizeBtns=p.sizes.map(s=>`<button onclick="pickSize(${p.id},'${s}',this)">${s
 let heart=favs.includes(p.id)?"❤️":"🤍";
 box.innerHTML+=`<div class="card">
 <button class="fav" onclick="toggleFav(${p.id})">${heart}</button>
-<img src="${p.img}" onclick="openDetail(${p.id})">
-<h3>${p.name}</h3>
+<img src="${p.img}" onclick="openDetail(${p.id})" style="cursor:pointer">
+<h3 onclick="openDetail(${p.id})" style="cursor:pointer">${p.name}</h3>
 <span class="price">${p.price} جنيه</span> <span class="old">${p.old} جنيه</span><br>
 <span class="badge ${p.avail?'ok':'out'}">${p.avail?'✅ متاح - فاضل '+p.stock+' قطع':'❌ خلصان'}</span>
 <p>المقاسات:</p><div class="sizes">${sizeBtns}</div>
@@ -59,8 +59,18 @@ ${p.avail?`<button class="add" onclick="addToCart(${p.id})">🛒 ضيف للسل
 });
 }
 function pickSize(id,size,el){selectedSize[id]=size;el.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("active"));el.classList.add("active");}
-function addToCart(id,qty=1){
-let p=products.find(x=>x.id==id);let size=selectedSize[id]||p.sizes[0];
+function addToCart(id,qty=1,img2){
+if(typeof id === 'string'){
+  let name = id; let price = qty; let img = img2 || "1.jpg";
+  let found = cart.find(c=>c.name==name);
+  if(found) found.qty+=1; else cart.push({id:Date.now()+Math.floor(Math.random()*1000),name:name,price:price,size:"M",qty:1,img:img});
+  updateCartCount(); saveCart();
+  document.getElementById("msg").innerText="اتضاف: "+name+" 🔥";
+  return;
+}
+let p=products.find(x=>x.id==id);
+if(!p) return;
+let size=selectedSize[id]||p.sizes[0];
 let found=cart.find(c=>c.id==id&&c.size==size);
 if(found) found.qty+=qty; else cart.push({id:p.id,name:p.name,price:p.price,size:size,qty:qty});
 updateCartCount(); saveCart(); document.getElementById("msg").innerText="اتضاف: "+p.name+" مقاس "+size+" 🔥";
@@ -76,6 +86,7 @@ function filterCat(c){render(products.filter(p=>p.cat==c));}
 function filterAll(){render(products);}
 function openDetail(id){
 let p=products.find(x=>x.id==id);currentDetail=id;
+if(!p) return;
 document.getElementById("dImg").src=p.img;document.getElementById("dName").innerText=p.name;
 document.getElementById("dDesc").innerText=p.desc;document.getElementById("dPrice").innerText=p.price+" جنيه";
 document.getElementById("detailBox").style.display="flex";
