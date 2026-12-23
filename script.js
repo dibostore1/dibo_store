@@ -105,7 +105,20 @@ document.getElementById("reviewsList").innerHTML+=`<div class="rev">${s}<br><b>$
 document.getElementById("revText").value="";alert("شكرا على رأيك ❤️");
 }
 function showCart(){
-document.getElementById("cartBox").style.display="block";
+let box = document.getElementById("cartBox");
+box.style.display="block";
+box.style.position="fixed";
+box.style.top="10px";
+box.style.left="10px";
+box.style.right="10px";
+box.style.zIndex="9999";
+box.style.background="#1a1a1a";
+box.style.maxHeight="85vh";
+box.style.overflowY="auto";
+box.style.border="2px solid #d4af37";
+box.style.borderRadius="15px";
+box.style.padding="15px";
+box.scrollIntoView({behavior:"smooth"});
 let items=document.getElementById("cartItems");items.innerHTML=cart.length==0?"السلة فاضية":"";
 let sub=0;
 cart.forEach((c,i)=>{sub+=c.price*c.qty;
@@ -118,7 +131,7 @@ document.getElementById("total").innerText=`المجموع: ${sub}ج - خصم ${
 function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0) cart.splice(i,1);updateCartCount();saveCart();showCart();}
 function removeItem(i){cart.splice(i,1);updateCartCount();saveCart();showCart();}
 function clearCart(){cart=[];updateCartCount();saveCart();showCart();}
-function closeCart(){document.getElementById("cartBox").style.display="none";}
+function closeCart(){document.getElementById("cartBox").style.display="none"; document.getElementById("cartBox").style.position="";}
 function applyCoupon(){
 let c=document.getElementById("coupon").value;
 if(c=="DIBO10"){discount=10;document.getElementById("discountMsg").innerText="✅ تم الخصم 10%";} else {discount=0;document.getElementById("discountMsg").innerText="❌ الكود غلط";}
