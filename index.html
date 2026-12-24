@@ -21,8 +21,8 @@
 </header>
 
 <!-- فيديو اول الموقع -->
-<section style="position:relative;height:80vh;overflow:hidden">
-<video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block">
+<section style="position:relative;height:65vh;overflow:hidden;background:#000">
+<video autoplay muted loop playsinline preload="metadata" poster="7.jpg" style="width:100%;height:100%;object-fit:cover;display:block">
 <source src="hero.mp4" type="video/mp4">
 </video>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.35);text-align:center;padding:20px">
@@ -45,7 +45,7 @@
 <div id="detailBox" class="modal" style="display:none">
 <div class="modal-in">
 <span class="x" onclick="closeDetail()">❌</span>
-<img id="dImg">
+<img id="dImg" loading="lazy">
 <h2 id="dName"></h2>
 <p id="dDesc"></p>
 <p><b>الخامة:</b> قطن 100% تقيل - أوفر سايز</p>
@@ -91,17 +91,17 @@
 </div>
 
 <p id="msg"></p>
-<script src="script.js?v=1002"></script>
+<script src="script.js?v=1003"></script>
   <div style="padding:20px;text-align:center">
 <h2 style="color:#d4af37">🔥 SHOP THE LOOK</h2>
 <p style="color:#aaa">اشتري الطقم كامل زي الصورة</p>
 
 <div style="background:#1a1a1a;border:1px solid #d4af37;border-radius:15px;padding:15px;margin-bottom:15px">
-<img id="look1Main" src="7.jpg" style="width:100%;border-radius:10px">
+<img id="look1Main" src="7.jpg" loading="lazy" style="width:100%;border-radius:10px">
   <div style="display:flex;gap:10px;margin-top:10px;justify-content:center">
-<img src="7.jpg" onclick="document.getElementById('look1Main').src='7.jpg'" style="width:70px;height:70px;object-fit:cover;border-radius:8px;border:2px solid #d4af37">
-<img src="1.jpg" onclick="document.getElementById('look1Main').src='1.jpg'" style="width:70px;height:70px;object-fit:cover;border-radius:8px">
-<img src="5.jpg" onclick="document.getElementById('look1Main').src='5.jpg'" style="width:70px;height:70px;object-fit:cover;border-radius:8px">
+<img src="7.jpg" loading="lazy" onclick="document.getElementById('look1Main').src='7.jpg'" style="width:70px;height:70px;object-fit:cover;border-radius:8px;border:2px solid #d4af37">
+<img src="1.jpg" loading="lazy" onclick="document.getElementById('look1Main').src='1.jpg'" style="width:70px;height:70px;object-fit:cover;border-radius:8px">
+<img src="5.jpg" loading="lazy" onclick="document.getElementById('look1Main').src='5.jpg'" style="width:70px;height:70px;object-fit:cover;border-radius:8px">
 </div>
 <h3>لوك Babe Zipper</h3>
 <p>هودي Babe Zipper + بنطلون Black Baggy</p>
@@ -110,7 +110,7 @@
 </div>
 
 <div style="background:#1a1a1a;border:1px solid #d4af37;border-radius:15px;padding:15px">
-<img src="1.jpg" style="width:100%;border-radius:10px">
+<img src="1.jpg" loading="lazy" style="width:100%;border-radius:10px">
 <h3>لوك Brown Oversize</h3>
 <p>تيشيرت Brown Oversize + بنطلون</p>
 <p><b>السعر: 600 ج.م</b></p>
