@@ -44,17 +44,18 @@ loadCart();
 function render(list){
 let box=document.getElementById("products");
 let html="";
-list.forEach(p=>{
+list.forEach((p,i)=>{
 let sizeBtns=p.sizes.map(s=>`<button onclick="pickSize(${p.id},'${s}',this)">${s}</button>`).join("");
 let heart=favs.includes(p.id)?"❤️":"🤍";
+let loadType = i<2 ? "eager" : "lazy";
 html+=`<div class="card">
 <button class="fav" onclick="toggleFav(${p.id})">${heart}</button>
-<img src="${p.img}" onclick="openDetail(${p.id})" loading="lazy" style="cursor:pointer;width:100%;height:250px;object-fit:cover;border-radius:10px">
+<img src="${p.img}" onclick="openDetail(${p.id})" loading="${loadType}" decoding="async" onerror="this.src='1.jpg'" style="cursor:pointer;width:100%;height:250px;object-fit:cover;border-radius:10px;background:#222">
 <h3 onclick="openDetail(${p.id})" style="cursor:pointer">${p.name}</h3>
 <span class="price">${p.price} جنيه</span> <span class="old">${p.old} جنيه</span><br>
 <span class="badge ${p.avail?'ok':'out'}">${p.avail?'✅ متاح - فاضل '+p.stock+' قطع':'❌ خلصان'}</span>
 <p>المقاسات:</p><div class="sizes">${sizeBtns}</div>
-<p>الألوان:</p><div class="colors"><span style="background:black"></span><span style="background:grey"></span><span style="background:white"></span></div>
+<p>الألوان:</p><div class="colors" style="display:flex;gap:8px;justify-content:center"><span style="background:black;width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #d4af37"></span><span style="background:grey;width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #555"></span><span style="background:white;width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #555"></span></div>
 ${p.avail?`<button class="add" onclick="addToCart(${p.id})">🛒 ضيف للسلة</button>`:`<button class="add" disabled>خلصان</button><button class="notify" onclick="notifyMe('${p.name}')">🔔 نبهني لما يرجع</button>`}
 <p style="font-size:12px;color:#aaa">دوس على الصورة للتفاصيل</p></div>`;
 });
